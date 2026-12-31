@@ -4202,6 +4202,19 @@
       24:'𑣫𑣤', 25:'𑣫𑣥', 26:'𑣫𑣦', 27:'𑣫𑣧', 28:'𑣫𑣨', 29:'𑣫𑣩', 30:'𑣬', 31:'𑣬𑣡'
     };
 
+    const CAL_SHORT_UNITS = ['', 'मोयड्', 'रिया', 'पिया', 'पुन', 'मोंय', 'तुर', 'इया', 'रिल', 'रेया'];
+    function getCalendarHoPronunciation(n) {
+      n = parseInt(n, 10);
+      if (n >= 1 && n <= 9) return CAL_SHORT_UNITS[n];
+      if (n === 10) return 'गेल';
+      if (n > 10 && n < 20) return `गेल ${CAL_SHORT_UNITS[n - 10]}`;
+      if (n === 20) return 'हिषि';
+      if (n > 20 && n < 30) return `हिषि ${CAL_SHORT_UNITS[n - 20]}`;
+      if (n === 30) return 'दोंषि';
+      if (n === 31) return 'दोंषि मोयड्';
+      return getNumberData(n).std;
+    }
+
     const CAL2027_DAYS = [
       { hi: 'रुइहर', wc: '𑢼𑣃𑣆𑣙𑣜', isSun: true },
       { hi: 'सुमिहर', wc: '𑢾𑣃𑣖𑣂𑣙𑣜', isSun: false },
@@ -4227,11 +4240,42 @@
       { numWc: '𑣪𑣢', ho: 'सरदि', wc: '𑢾𑣜𑣔𑣂', en: 'December', days: 31, start: 3, workSummary: 'खेत जोताई • मकर, गोहाल पर्व' }
     ];
 
+        const CAL2027_LUNAR_EVENTS = {
+      January: { amavasya: [7], purnima: [22] },
+      February: { amavasya: [6], purnima: [21] },
+      March: { amavasya: [8], purnima: [22] },
+      April: { amavasya: [7], purnima: [21] },
+      May: { amavasya: [6], purnima: [20] },
+      June: { amavasya: [4], purnima: [19] },
+      July: { amavasya: [4], purnima: [18] },
+      August: { amavasya: [2, 31], purnima: [17] },
+      September: { amavasya: [30], purnima: [16] },
+      October: { amavasya: [29], purnima: [15] },
+      November: { amavasya: [28], purnima: [14] },
+      December: { amavasya: [27], purnima: [13] }
+    };
+            const CAL2027_SPECIAL_DAYS = {
+      January: { 1: 'नववर्ष', 12: 'स्वामी विवेकानंद जयंती / राष्ट्रीय युवा दिवस', 14: 'लोहड़ी / मकर संक्रांति पूर्व संध्या', 15: 'मकर संक्रांति / पोंगल / गुरु गोबिंद सिंह जयंती', 23: 'नेताजी सुभाष चंद्र बोस जयंती', 25: 'राष्ट्रीय मतदाता दिवस', 26: 'गणतंत्र दिवस', 30: 'गांधी पुण्यतिथि' },
+      February: { 2: 'विश्व आर्द्रभूमि दिवस', 4: 'विश्व कैंसर दिवस', 11: 'वसंत पंचमी / सरस्वती पूजा', 19: 'छत्रपति शिवाजी जयंती', 20: 'गुरु रविदास जयंती / माघ पूर्णिमा', 21: 'अंतरराष्ट्रीय मातृभाषा दिवस', 28: 'राष्ट्रीय विज्ञान दिवस' },
+      March: { 3: 'विश्व वन्यजीव दिवस', 6: 'महाशिवरात्रि', 8: 'अंतरराष्ट्रीय महिला दिवस', 10: 'ईद-उल-फ़ितर (चाँद के अनुसार)', 21: 'होलिका दहन / विश्व वानिकी दिवस', 22: 'होली / विश्व जल दिवस', 23: 'शहीद दिवस', 26: 'गुड फ्राइडे', 28: 'ईस्टर संडे' },
+      April: { 7: 'उगादी / गुड़ी पड़वा / चैत्र नवरात्रि आरंभ / विश्व स्वास्थ्य दिवस', 9: 'सरहुल (बाहा पर्व)', 14: 'बैसाखी / आंबेडकर जयंती / तमिल नववर्ष', 15: 'रामनवमी', 19: 'महावीर जयंती', 20: 'हनुमान जयंती', 22: 'विश्व पृथ्वी दिवस' },
+      May: { 1: 'मजदूर दिवस', 7: 'रवींद्रनाथ टैगोर जयंती', 9: 'अक्षय तृतीया / मातृ दिवस', 17: 'बकरीद (चाँद के अनुसार)', 20: 'बुद्ध पूर्णिमा', 31: 'विश्व तंबाकू निषेध दिवस' },
+      June: { 5: 'विश्व पर्यावरण दिवस', 13: 'गंगा दशहरा', 16: 'मुहर्रम (चाँद के अनुसार)', 20: 'पितृ दिवस', 21: 'अंतरराष्ट्रीय योग दिवस', 30: 'हूल दिवस' },
+      July: { 5: 'रथ यात्रा', 11: 'विश्व जनसंख्या दिवस', 18: 'गुरु पूर्णिमा' },
+      August: { 4: 'हरियाली तीज', 6: 'नाग पंचमी', 9: 'विश्व आदिवासी दिवस', 12: 'अंतरराष्ट्रीय युवा दिवस', 15: 'स्वतंत्रता दिवस', 17: 'रक्षाबंधन', 25: 'जन्माष्टमी', 29: 'राष्ट्रीय खेल दिवस' },
+      September: { 3: 'हरतालिका तीज', 4: 'गणेश चतुर्थी', 5: 'शिक्षक दिवस', 8: 'राधा अष्टमी', 11: 'करमा पूजा', 12: 'ओणम', 14: 'हिन्दी दिवस / अनंत चतुर्दशी', 16: 'विश्व ओजोन दिवस', 17: 'विश्वकर्मा पूजा', 27: 'विश्व पर्यटन दिवस', 29: 'महालय अमावस्या', 30: 'शारदीय नवरात्रि आरंभ (कलश स्थापना)' },
+      October: { 2: 'गांधी जयंती', 5: 'दुर्गा पूजा षष्ठी', 6: 'महासप्तमी', 7: 'महाअष्टमी', 8: 'महानवमी', 9: 'विजयादशमी / दशहरा', 14: 'शरद पूर्णिमा', 18: 'करवा चौथ', 27: 'धनतेरस', 28: 'छोटी दीपावली / नरक चतुर्दशी', 29: 'दीपावली (लक्ष्मी पूजा)', 30: 'गोवर्धन पूजा / अन्नकूट', 31: 'भाई दूज' },
+      November: { 4: 'छठ पूजा', 11: 'तुलसी विवाह', 14: 'गुरु नानक जयंती / बाल दिवस / कार्तिक पूर्णिमा / देव दीपावली', 15: 'बिरसा मुंडा जयंती / झारखंड स्थापना दिवस', 24: 'गुरु तेग बहादुर शहीदी दिवस' },
+      December: { 1: 'विश्व एड्स दिवस', 9: 'गीता जयंती', 10: 'विश्व मानवाधिकार दिवस', 22: 'राष्ट्रीय गणित दिवस', 25: 'क्रिसमस' }
+    };
     function renderCalendar2027() {
       const grid = document.getElementById('cal2027-months-grid');
       if (grid) {
         let html = '';
         CAL2027_MONTHS.forEach(m => {
+          const ev = CAL2027_LUNAR_EVENTS[m.en] || { amavasya: [], purnima: [] };
+          const sp = CAL2027_SPECIAL_DAYS[m.en] || {};
+          const spList = Object.entries(sp).map(([d, label]) => `${CAL2027_WC_NUMS[parseInt(d, 10)]} (${d}): ${label}`);
           html += `
             <div class="cal-month-card bg-white rounded-2xl border-2 border-[#14532d]/80 overflow-hidden shadow-sm">
               <div onclick="speakHo('${m.ho}', this)" class="touch-card bg-[#14532d] text-white px-4 py-2.5 flex items-center justify-between gap-2">
@@ -4242,6 +4286,11 @@
                 <div class="flex-1 text-center px-2 text-xs sm:text-sm font-bold text-emerald-100 truncate">${m.workSummary}</div>
                 <div class="wc-font text-amber-300 text-base sm:text-lg font-bold shrink-0">${m.wc}</div>
               </div>
+              <div class="px-3 py-1.5 bg-amber-50/90 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-700">
+                <span>🌑 अमावस्या: <strong class="text-slate-900">${ev.amavasya.map(d => CAL2027_WC_NUMS[d] + ' (' + d + ')').join(', ')}</strong></span>
+                <span>🌕 पूर्णिमा (मुलुः): <strong class="text-amber-900">${ev.purnima.map(d => CAL2027_WC_NUMS[d] + ' (' + d + ')').join(', ')}</strong></span>
+              </div>
+              ${spList.length ? `<div class="px-3 py-1.5 bg-emerald-50/90 border-b border-stone-200 text-[11px] font-bold text-emerald-950 leading-snug">🎉 पर्व व विशेष दिवस: ${spList.join(' • ')}</div>` : ''}
               <div class="overflow-x-auto">
                 <table class="w-full border-collapse table-fixed">
                   <thead>
@@ -4262,12 +4311,26 @@
             html += '<tr>';
             for (let c = 0; c < 7; c++) {
               if ((r === 0 && c < m.start) || day > m.days) {
-                html += '<td class="border border-stone-100 bg-stone-50/70 h-10 sm:h-11"></td>';
+                html += '<td class="border border-stone-100 bg-stone-50/70 h-12 sm:h-14"></td>';
               } else {
+                const isAma = ev.amavasya.includes(day);
+                const isPur = ev.purnima.includes(day);
+                const spLabel = sp[day] || '';
                 const wcVal = CAL2027_WC_NUMS[day];
-                const hoWord = getNumberData(day).std;
+                const hoWord = getCalendarHoPronunciation(day);
+                const speakText = spLabel ? `${hoWord} ${spLabel}` : hoWord;
                 const sunCls = c === 0 ? 'text-red-700 bg-red-50/30' : 'text-[#14532d]';
-                html += `<td onclick="speakHo('${hoWord}', this)" title="${hoWord} (हो उच्चारण सुनने के लिए छूएँ)" class="touch-card border border-stone-100 text-center align-middle h-10 sm:h-11 hover:bg-amber-50 ${sunCls}"><span class="wc-font text-base sm:text-lg font-bold">${wcVal}</span></td>`;
+                const lunarCls = '';
+                const badges = [];
+                if (isPur) badges.push('<div class="text-[9px] leading-none font-extrabold text-amber-900 mt-0.5">🌕 पूर्णिमा</div>');
+                if (isAma) badges.push('<div class="text-[9px] leading-none font-extrabold text-slate-900 mt-0.5">🌑 अमावस्या</div>');
+                if (spLabel) badges.push(`<div class="text-[8px] leading-tight font-bold text-emerald-900 mt-0.5 truncate px-0.5">${spLabel}</div>`);
+                const badgeHtml = badges.join('');
+                const titleParts = [hoWord];
+                if (isPur) titleParts.push('पूर्णिमा (मुलुः)');
+                if (isAma) titleParts.push('अमावस्या');
+                if (spLabel) titleParts.push(spLabel);
+                html += `<td onclick="speakHo('${speakText.replace(/'/g, "\'")}', this)" title="${titleParts.join(' • ')} (उच्चारण सुनने के लिए छूएँ)" class="touch-card border border-stone-100 text-center align-middle h-12 sm:h-14 hover:bg-amber-50 ${sunCls} ${lunarCls}"><span class="wc-font text-base sm:text-lg font-bold">${wcVal}</span>${badgeHtml}</td>`;
                 day++;
               }
             }
@@ -4283,7 +4346,7 @@
         let rhtml = '';
         for (let i = 1; i <= 31; i++) {
           const w = CAL2027_WC_NUMS[i];
-          const hoWord = getNumberData(i).std;
+          const hoWord = getCalendarHoPronunciation(i);
           rhtml += `
             <button type="button" onclick="speakHo('${hoWord}', this)" title="${hoWord} (हो उच्चारण सुनने के लिए छूएँ)" class="touch-card px-2 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-amber-50 hover:border-amber-400 text-center">
               <div class="wc-font text-lg font-bold text-[#14532d]">${w}</div>
@@ -4294,5 +4357,330 @@
       }
     }
   </script>
+<!-- ====== HO CALENDAR 2027 ALL-IN-ONE UPGRADE (ZERO DATA LOSS) ====== -->
+<style>
+  .ho-season-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border: 1px solid #86efac;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.95rem;
+  }
+  .ho-season-badge {
+    background: #14532d;
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+  .ho-lunar-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+  .ho-month-highlight-card {
+    background: #fffbeb;
+    border-left: 5px solid #d97706;
+    border-radius: 12px;
+    padding: 15px 18px;
+    margin: 14px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .ho-month-highlight-card h4 {
+    margin: 0 0 10px 0;
+    color: #92400e;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 800;
+  }
+  .ho-audio-chip {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .ho-audio-chip:hover {
+    background: #fde68a;
+  }
+  .ho-week-audio-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .cal-month-card.ho-selected-month {
+    border-color: #d97706 !important;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.35) !important;
+  }
+</style>
+
+<script>
+(function () {
+  const hoCalendarEnhancedData = [
+    {
+      engMonth: "January",
+      hoChandu: "मगे चन्दु (𑢶𑣋𑣈 𑢯𑣐𑣑𑣇𑣄)",
+      hoSpeak: "मगे चन्दु",
+      season: "राबाङ (शीत ऋतु ❄️)",
+      purnima: "𑣫𑣢 (22 Jan — मुलुः पूर्णिमा)",
+      amavasya: "𑣧 (7 Jan — अमावस्या)",
+      agri: "धान, दलहन आदि की कटनी",
+      festivals: "माघे पर्व, मकर पर्व, शादी का आयोजन"
+    },
+    {
+      engMonth: "February",
+      hoChandu: "बदि / मटकम चन्दु (𑢷𑣔𑣂 𑢯𑣐𑣑𑣇𑣄)",
+      hoSpeak: "बदि चन्दु",
+      season: "राबाङ / जेटे संधि (बसंत 🌼)",
+      purnima: "𑣫𑣡 (21 Feb — मुलुः पूर्णिमा)",
+      amavasya: "𑣦 (6 Feb — अमावस्या)",
+      agri: "खेतों की जोताई, महुआ चुनना",
+      festivals: "विवाह-शादी, माघे पर्व"
+    },
+    {
+      engMonth: "March",
+      hoChandu: "सेंदरा / बाहा चन्दु (𑢾𑣈𑣓𑣔𑣜𑣁 𑢯𑣐𑣑𑣇𑣄)",
+      hoSpeak: "बाहा चन्दु",
+      season: "जेटे (ग्रीष्म ऋतु ☀️)",
+      purnima: "𑣫𑣢 (22 Mar — बाहा मुलुः)",
+      amavasya: "𑣨 (8 Mar — अमावस्या)",
+      agri: "बेड़ा जमीन में कृषि कार्य (धान छींटना)",
+      festivals: "बाहा पर्व (सखुआ फूल पर्व)"
+    },
+    {
+      engMonth: "April",
+      hoChandu: "हपल / बाबा हेर चन्दु (𑢹𑣘𑣚 𑢯𑣐𑣑𑣇𑣄)",
+      hoSpeak: "बाबा हेर चन्दु",
+      season: "जेटे (ग्रीष्म ऋतु ☀️)",
+      purnima: "𑣫𑣡 (21 Apr — मुलुः पूर्णिमा)",
+      amavasya: "𑣧 (7 Apr — अमावस्या)",
+      agri: "गोड़ा तथा निचले बेड़ा जमीन में धान बुनना / रोपनी",
+      festivals: "धान बुनना, हेर मुट पर्व"
+    },
+    {
+      engMonth: "May",
+      hoChandu: "बपल / हेरो चन्दु (𑢷𑣘𑣚 𑢯𑣐𑣑𑣇𑣄)",
+      hoSpeak: "हेरो चन्दु",
+      season: "जेटे (ग्रीष्म ऋतु ☀️)",
+      purnima: "𑣬𑣠 (20 May — मुलुः पूर्णिमा)",
+      amavasya: "𑣦 (6 May — अमावस्या)",
+      agri: "गोड़ा धान की निकौनी और आड़ बनाना",
+      festivals: "हेरो पर्व, देशाउली पर्व"
+    },
+    {
+      engMonth: "June",
+      hoChandu: "अचड़ा / गामा चन्दु (𑢡𑣏𑣛𑣁 𑢯𑣐𑣑𑣇𑣄)",
+      hoSpeak: "गामा चन्दु",
+      season: "गामा (वर्षा ऋतु 🌧️)",
+      purnima: "𑣫𑣩 (19 Jun — मुलुः पूर्णिमा)",
+      amavasya: "𑣤 (4 Jun — अमावस्या)",
+      agri: "धान रोपनी, सोहनी, आड़ की मरम्मती",
+      festivals: "बहातुली / बताउली पर्व"
+    },
+    {
+      engMonth: "July",
+      hoChandu: "अतेन / इंदि चन्दु (𑢡𑣕𑣈𑣓 𑢯𑣐𑣑𑣇𑣄)",
+      hoSpeak: "इंदि चन्दु",
+      season: "गामा (वर्षा ऋतु 🌧️)",
+      purnima: "𑣫𑣨 (18 Jul — मुलुः पूर्णिमा)",
+      amavasya: "𑣤 (4 Jul — अमावस्या)",
+      agri: "कुरथी, उड़द, सुरगुजिया आदि बुनना, गोड़ा की जोताई / कटाई",
+      festivals: "इंदि पर्व, जोमनामा तैयारी"
+    },
+    {
+      engMonth: "August",
+      hoChandu: "अदोर / जोमनामा चन्दु (𑢡𑣔𑣉𑣜 𑢯𑣐𑣑𑣇𑣄)",
+      hoSpeak: "जोमनामा चन्दु",
+      season: "गामा (वर्षा ऋतु 🌧️)",
+      purnima: "𑣫𑣧 (17 Aug — मुलुः पूर्णिमा)",
+      amavasya: "𑣢, 𑣬𑣡 (2 Aug, 31 Aug — अमावस्या)",
+      agri: "गोड़ा और गोंदली की कटनी",
+      festivals: "जोमनामा पर्व (नवाखाई)"
+    },
+    {
+      engMonth: "September",
+      hoChandu: "कोहरा / बाबा इर चन्दु (𑢬𑣉𑣙𑣜𑣁 𑢯𑣐𑣑𑣇𑣄)",
+      hoSpeak: "बाबा इर चन्दु",
+      season: "गामा / राबाङ संधि 🍂",
+      purnima: "𑣪𑣦 (16 Sep — मुलुः पूर्णिमा)",
+      amavasya: "𑣡 (1 Sep — अमावस्या)",
+      agri: "ऊपर बेड़ा धान की कटनी, मसूर बुनना",
+      festivals: "कोलोम / खलिहानी पर्व"
+    },
+    {
+      engMonth: "October",
+      hoChandu: "जोनोम / सर्दी चन्दु (𑢮𑣉𑣓𑣉𑣖 𑢯𑣐𑣑𑣇𑣄)",
+      hoSpeak: "सर्दी चन्दु",
+      season: "राबाङ (शीत ऋतु ❄️)",
+      purnima: "𑣫𑣥 (15 Oct — मुलुः पूर्णिमा)",
+      amavasya: "𑣬𑣩 (29 Oct — अमावस्या)",
+      agri: "बेड़ा धान की कटनी, दौनी, दलहन बुनना",
+      festivals: "कोलोम पूजा, देशाउली बोंगा, मारंग बोंगा, सिंङ बोंगा पूजा"
+    },
+    {
+      engMonth: "November",
+      hoChandu: "शुकन / सोहराय चन्दु (𑢽𑣃𑣌𑣓 𑢯𑣐𑣑𑣇𑣄)",
+      hoSpeak: "सोहराय चन्दु",
+      season: "राबाङ (शीत ऋतु ❄️)",
+      purnima: "𑣫𑣤 (14 Nov — मुलुः पूर्णिमा)",
+      amavasya: "𑣫𑣨 (28 Nov — अमावस्या)",
+      agri: "धान की दौनी एवं भंडारण",
+      festivals: "गोहाल पर्व, सोहराय वंदना"
+    },
+    {
+      engMonth: "December",
+      hoChandu: "सरदि / मकर चन्दु (𑢾𑣜𑣔𑣂 𑢯𑣐𑣑𑣇𑣄)",
+      hoSpeak: "मकर चन्दु",
+      season: "राबाङ (शीत ऋतु ❄️)",
+      purnima: "𑣫𑣣 (13 Dec — मुलुः पूर्णिमा)",
+      amavasya: "𑣫𑣧 (27 Dec — अमावस्या)",
+      agri: "खेत की जोताई एवं रबी फसल देखभाल",
+      festivals: "मकर पर्व, गोहाल पर्व"
+    }
+  ];
+
+  const hoWeekDays = [
+    { label: "रुइहर (रविवार)", speak: "रुइहर" },
+    { label: "सुमिहर (सोमवार)", speak: "सुमिहर" },
+    { label: "मुंगुडुहर (मंगलवार)", speak: "मुंगुडुहर" },
+    { label: "बुदुहर (बुधवार)", speak: "बुदुहर" },
+    { label: "गुराहर (गुरुवार)", speak: "गुराहर" },
+    { label: "शुकुराहर (शुक्रवार)", speak: "शुकुराहर" },
+    { label: "शुनिहर (शनिवार)", speak: "शुनिहर" }
+  ];
+
+  window.speakHoCalendarText = function (text, el) {
+    if (typeof window.speakHo === "function") {
+      window.speakHo(text, el || null);
+    } else if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "hi-IN";
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+  };
+
+  function selectCalendarMonth(idx, shouldSpeak) {
+    const data = hoCalendarEnhancedData[idx];
+    if (!data) return;
+    const titleEl = document.getElementById("ho-chandu-title");
+    if (titleEl) {
+      titleEl.textContent = `📅 ${data.hoChandu} (${data.engMonth} 2027)`;
+      titleEl.dataset.speak = data.hoSpeak;
+    }
+    const sEl = document.getElementById("ho-season-name");
+    if (sEl) sEl.textContent = `ऋतु: ${data.season}`;
+    const pEl = document.getElementById("ho-purnima-text");
+    if (pEl) pEl.textContent = `🌕 मुलुः: ${data.purnima}`;
+    const aEl = document.getElementById("ho-amavasya-text");
+    if (aEl) aEl.textContent = `🌑 अमावस्या: ${data.amavasya}`;
+    const agEl = document.getElementById("ho-agri-text");
+    if (agEl) agEl.textContent = data.agri;
+    const fEl = document.getElementById("ho-fest-text");
+    if (fEl) fEl.textContent = data.festivals;
+
+    const sel = document.getElementById("ho-quick-month-select");
+    if (sel && Number(sel.value) !== idx) sel.value = String(idx);
+
+    const cards = document.querySelectorAll("#cal2027-months-grid .cal-month-card");
+    cards.forEach((c, i) => {
+      c.classList.toggle("ho-selected-month", i === idx);
+    });
+
+    if (shouldSpeak) {
+      speakHoCalendarText(data.hoSpeak);
+    }
+  }
+
+  function initHoCalendarEnhancements() {
+    const calPanel = document.getElementById("panel-calendar");
+    const monthsGrid = document.getElementById("cal2027-months-grid");
+    if (!calPanel || !monthsGrid || document.getElementById("ho-enhanced-panel")) return;
+
+    const panel = document.createElement("div");
+    panel.id = "ho-enhanced-panel";
+    panel.className = "cal-no-print";
+    panel.innerHTML = `
+      <div class="ho-season-bar" id="ho-season-display">
+        <div>
+          <span class="ho-season-badge" id="ho-season-name">ऋतु: राबाङ (शीत ऋतु ❄️)</span>
+          <button type="button" class="ho-audio-chip" style="margin-left:8px;" onclick="speakHoCalendarText(document.getElementById('ho-chandu-title').dataset.speak, this)">
+            🔊 चण्डूः उच्चारण सुनें
+          </button>
+        </div>
+        <div class="ho-lunar-info">
+          <span id="ho-purnima-text">🌕 मुलुः: 𑣫𑣢 (22 Jan — मुलुः पूर्णिमा)</span>
+          <span id="ho-amavasya-text">🌑 अमावस्या: 𑣧 (7 Jan — अमावस्या)</span>
+        </div>
+      </div>
+
+      <div class="ho-month-highlight-card">
+        <h4>
+          <span id="ho-chandu-title" data-speak="मगे चन्दु">📅 मगे चन्दु (𑢶𑣋𑣈 𑢯𑣐𑣑𑣇𑣄) (January 2027)</span>
+          <select id="ho-quick-month-select" style="padding:5px 10px; border-radius:8px; border:1px solid #d97706; font-weight:700; background:#fff;">
+            ${hoCalendarEnhancedData.map((m, idx) => `<option value="${idx}">${m.hoChandu} — ${m.engMonth}</option>`).join("")}
+          </select>
+        </h4>
+        <p style="margin:5px 0;"><strong>🌾 कृषि कार्य:</strong> <span id="ho-agri-text">धान, दलहन आदि की कटनी</span></p>
+        <p style="margin:5px 0;"><strong>🎉 प्रमुख पर्व-त्योहार:</strong> <span id="ho-fest-text">माघे पर्व, मकर पर्व, शादी का आयोजन</span></p>
+        <div class="ho-week-audio-strip">
+          ${hoWeekDays.map(d => `<button type="button" class="ho-audio-chip" onclick="speakHoCalendarText('${d.speak}', this)">🔊 ${d.label}</button>`).join("")}
+        </div>
+        <p style="margin:8px 0 0 0; font-size:0.85rem; color:#78350f;">
+          💡 <em>सुझाव: किसी भी महीने के कार्ड या तारीख़ (𑣡–𑣬𑣡) पर छूने से उसका 'हो' उच्चारण और पारंपरिक विवरण तुरंत दिखेगा।</em>
+        </p>
+      </div>
+    `;
+
+    monthsGrid.insertAdjacentElement("beforebegin", panel);
+
+    const selectEl = document.getElementById("ho-quick-month-select");
+    selectEl.addEventListener("change", (e) => {
+      const idx = Number(e.target.value);
+      selectCalendarMonth(idx, true);
+      const cards = document.querySelectorAll("#cal2027-months-grid .cal-month-card");
+      if (cards[idx]) {
+        cards[idx].scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    monthsGrid.addEventListener("click", (ev) => {
+      const card = ev.target.closest(".cal-month-card");
+      if (!card) return;
+      const allCards = Array.from(monthsGrid.querySelectorAll(".cal-month-card"));
+      const idx = allCards.indexOf(card);
+      if (idx !== -1) {
+        selectCalendarMonth(idx, false);
+      }
+    });
+
+    selectCalendarMonth(0, false);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(initHoCalendarEnhancements, 120));
+  } else {
+    setTimeout(initHoCalendarEnhancements, 120);
+  }
+})();
+</script>
+
 </body>
 </html>
