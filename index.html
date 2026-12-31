@@ -56,6 +56,32 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
+    @media print {
+      header, nav, footer, #toast, #panel-alphabet, #panel-barahkhadi, #panel-ginti, #panel-dictionary, #panel-keyboard, #panel-quiz, .cal-no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #panel-calendar {
+        display: block !important;
+      }
+      #cal2027-months-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+      .cal-month-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+      }
+    }
   </style>
   <!-- Website & Home Screen Shortcut Icon (Local GitHub File) -->
   <meta name="theme-color" content="#14532d" />
@@ -230,6 +256,9 @@
       </button>
       <button type="button" onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-slate-700 hover:bg-stone-100 text-xs sm:text-sm font-bold transition">
         6. श्रुतिलेख क्विज़ (Quiz)
+      </button>
+      <button type="button" onclick="switchTab('calendar')" id="tab-calendar" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-slate-700 hover:bg-stone-100 text-xs sm:text-sm font-bold transition">
+        7. कैलेंडर (𑣢𑣠𑣢𑣧)
       </button>
     </div>
   </nav>
@@ -707,6 +736,67 @@
           <span id="quiz-feedback-msg"></span>
           <button type="button" onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-[#14532d] text-white text-xs font-extrabold">अगला प्रश्न ➡️</button>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CALENDAR 2027 (WARANG CITI) ==================== -->
+    <section id="panel-calendar" class="hidden space-y-6">
+      <div class="bg-gradient-to-r from-[#0f3d21] via-[#14532d] to-[#166534] text-white rounded-2xl p-5 shadow-md border-b-4 border-amber-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold flex flex-wrap items-center gap-2">
+            <span>Ho Calendar 2027</span>
+            <span class="text-emerald-200 text-base sm:text-lg font-bold">| हो कैलेंडर <span class="wc-font text-amber-300 text-2xl sm:text-3xl">𑣢𑣠𑣢𑣧</span></span>
+            <span class="text-emerald-200 text-base sm:text-lg font-bold">| <span class="wc-font text-amber-300">𑢹𑣉 𑢯𑣐𑣑𑣇𑣄 𑣢𑣠𑣢𑣧</span></span>
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-1">
+            चण्डूः (महीने): <span class="wc-font text-amber-300 font-bold">𑢯𑣐𑣑𑣇𑣄</span> &nbsp;•&nbsp; हब्ता / हा'ट (सप्ताह): <span class="wc-font text-amber-300 font-bold">𑢹𑣗𑣕𑣁 / 𑢹𑣁𑣄𑣒</span> &nbsp;•&nbsp; केवल वारंग क्षिति अंक (<span class="wc-font text-amber-300">𑣡</span>–<span class="wc-font text-amber-300">𑣬𑣡</span>)
+          </p>
+        </div>
+        <button type="button" onclick="window.print()" class="cal-no-print shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition">
+          🖨️ प्रिंट / PDF सेव करें
+        </button>
+      </div>
+
+      <!-- 12 Months Grid (2-column on desktop/print so full weekday names fit without truncation) -->
+      <div id="cal2027-months-grid" class="grid grid-cols-1 xl:grid-cols-2 gap-5"></div>
+
+      <!-- 'हो' लोक साहित्य Agricultural Work & Festivals Table -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="border-b border-stone-200 pb-2">
+          <h3 class="text-base sm:text-lg font-extrabold text-[#14532d]">'हो' लोक साहित्य — चण्डूः (महीने), कृषि कार्य एवं पर्व-त्योहार</h3>
+          <p class="text-xs text-slate-500">पारंपरिक 'हो' लोक साहित्य के अनुसार प्रत्येक महीने के कृषि कार्य एवं प्रमुख पर्व-त्योहार</p>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-stone-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-[#14532d] text-white">
+              <tr>
+                <th class="py-2.5 px-3">'हो' चण्डूः (महीना)</th>
+                <th class="py-2.5 px-3">अंग्रेज़ी महीना</th>
+                <th class="py-2.5 px-3">कृषि से संबंधित कार्य एवं कृत्य</th>
+                <th class="py-2.5 px-3">पर्व, त्योहार आदि</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+              <tr class="hover:bg-amber-50/50"><td class="py-2 px-3 font-bold text-[#14532d]">माघे चन्दु</td><td class="py-2 px-3">जनवरी–फरवरी</td><td class="py-2 px-3">धान, दलहन आदि की कटनी</td><td class="py-2 px-3">माघे पर्व, शादी का आयोजन</td></tr>
+              <tr class="hover:bg-amber-50/50"><td class="py-2 px-3 font-bold text-[#14532d]">मटकम चन्दु</td><td class="py-2 px-3">फरवरी–मार्च</td><td class="py-2 px-3">खेतों की जोताई, महुआ चुनना</td><td class="py-2 px-3">विवाह-शादी, माघे पर्व</td></tr>
+              <tr class="hover:bg-amber-50/50"><td class="py-2 px-3 font-bold text-[#14532d]">बाहा चन्दु</td><td class="py-2 px-3">मार्च–अप्रैल</td><td class="py-2 px-3">बेड़ा जमीन में कृषि कार्य (धान छींटना)</td><td class="py-2 px-3">बाहा पर्व</td></tr>
+              <tr class="hover:bg-amber-50/50"><td class="py-2 px-3 font-bold text-[#14532d]">बाबा हेर चन्दु</td><td class="py-2 px-3">अप्रैल–मई</td><td class="py-2 px-3">गोड़ा तथा निचले बेड़ा जमीन में धान बुनना / रोपनी</td><td class="py-2 px-3">धान बुनना, हेर मुट पर्व</td></tr>
+              <tr class="hover:bg-amber-50/50"><td class="py-2 px-3 font-bold text-[#14532d]">हेरो चन्दु</td><td class="py-2 px-3">मई–जून</td><td class="py-2 px-3">गोड़ा धान की निकौनी और आड़ बनाना</td><td class="py-2 px-3">हेरो पर्व, देशाउली पर्व</td></tr>
+              <tr class="hover:bg-amber-50/50"><td class="py-2 px-3 font-bold text-[#14532d]">गोमा (गामा) चन्दु</td><td class="py-2 px-3">जून–जुलाई</td><td class="py-2 px-3">धान रोपनी, सोहनी, आड़ की मरम्मती</td><td class="py-2 px-3">बहातुली / बताउली पर्व</td></tr>
+              <tr class="hover:bg-amber-50/50"><td class="py-2 px-3 font-bold text-[#14532d]">इंदि चन्दु</td><td class="py-2 px-3">जुलाई–अगस्त</td><td class="py-2 px-3">कुरथी, उड़द, सुरगुजिया आदि बुनना, गोड़ा की जोताई / कटाई</td><td class="py-2 px-3">जोमनामा पर्व</td></tr>
+              <tr class="hover:bg-amber-50/50"><td class="py-2 px-3 font-bold text-[#14532d]">जोमनामा चन्दु</td><td class="py-2 px-3">अगस्त–सितम्बर</td><td class="py-2 px-3">गोड़ा और गोंदली की कटनी</td><td class="py-2 px-3">जोमनामा पर्व</td></tr>
+              <tr class="hover:bg-amber-50/50"><td class="py-2 px-3 font-bold text-[#14532d]">बाबा इर चन्दु</td><td class="py-2 px-3">सितम्बर–अक्टूबर</td><td class="py-2 px-3">ऊपर बेड़ा धान की कटनी, मसूर बुनना</td><td class="py-2 px-3">कोलोम / खलिहानी पर्व</td></tr>
+              <tr class="hover:bg-amber-50/50"><td class="py-2 px-3 font-bold text-[#14532d]">सर्दी चन्दु</td><td class="py-2 px-3">अक्टूबर–नवम्बर</td><td class="py-2 px-3">बेड़ा धान की कटनी, दौनी, दलहन बुनना</td><td class="py-2 px-3">कोलोम पूजा, देशाउली बोंगा, मारंग बोंगा, सिंङ बोंगा पूजा</td></tr>
+              <tr class="hover:bg-amber-50/50"><td class="py-2 px-3 font-bold text-[#14532d]">मकर चन्दु</td><td class="py-2 px-3">दिसम्बर–जनवरी</td><td class="py-2 px-3">खेत की जोताई</td><td class="py-2 px-3">मकर पर्व, गोहाल पर्व</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Days & Numerals Quick Reference -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <h3 class="text-base sm:text-lg font-extrabold text-[#14532d] border-b border-stone-200 pb-2">वारंग क्षिति तारीख़ / संख्या क्रम (<span class="wc-font">𑣡</span> से <span class="wc-font">𑣬𑣡</span>)</h3>
+        <div id="cal2027-num-ref" class="grid grid-cols-4 sm:grid-cols-8 md:grid-cols-11 gap-2"></div>
       </div>
     </section>
 
@@ -3152,7 +3242,7 @@
     }
 
     function switchTab(tabId) {
-      ['alphabet', 'barahkhadi', 'ginti', 'dictionary', 'keyboard', 'quiz'].forEach(id => {
+      ['alphabet', 'barahkhadi', 'ginti', 'dictionary', 'keyboard', 'quiz', 'calendar'].forEach(id => {
         document.getElementById(`panel-${id}`).classList.toggle('hidden', id !== tabId);
         const btn = document.getElementById(`tab-${id}`);
         if (id === tabId) {
@@ -4100,7 +4190,107 @@
       safeInit(renderKeyboard);
       safeInit(() => renderCharacterExplorer(2));
       safeInit(renderReadQuiz);
+
+      safeInit(renderCalendar2027);
     });
+
+    // ==================== TAB 7: CALENDAR 2027 (WARANG CITI ONLY NUMERALS) ====================
+    const CAL2027_WC_NUMS = {
+      1:'𑣡', 2:'𑣢', 3:'𑣣', 4:'𑣤', 5:'𑣥', 6:'𑣦', 7:'𑣧', 8:'𑣨', 9:'𑣩',
+      10:'𑣪', 11:'𑣪𑣡', 12:'𑣪𑣢', 13:'𑣪𑣣', 14:'𑣪𑣤', 15:'𑣪𑣥', 16:'𑣪𑣦',
+      17:'𑣪𑣧', 18:'𑣪𑣨', 19:'𑣪𑣩', 20:'𑣫', 21:'𑣫𑣡', 22:'𑣫𑣢', 23:'𑣫𑣣',
+      24:'𑣫𑣤', 25:'𑣫𑣥', 26:'𑣫𑣦', 27:'𑣫𑣧', 28:'𑣫𑣨', 29:'𑣫𑣩', 30:'𑣬', 31:'𑣬𑣡'
+    };
+
+    const CAL2027_DAYS = [
+      { hi: 'रुइहर', wc: '𑢼𑣃𑣆𑣙𑣜', isSun: true },
+      { hi: 'सुमिहर', wc: '𑢾𑣃𑣖𑣂𑣙𑣜', isSun: false },
+      { hi: 'मुंगुडुहर', wc: '𑢶𑣃𑣊𑣋𑣃𑣛𑣃𑣙𑣜', isSun: false },
+      { hi: 'बुदुहर', wc: '𑢷𑣃𑣔𑣃𑣙𑣜', isSun: false },
+      { hi: 'गुराहर', wc: '𑢫𑣃𑣜𑣁𑣙𑣜', isSun: false },
+      { hi: 'शुकुराहर', wc: '𑢽𑣃𑣌𑣃𑣜𑣁𑣙𑣜', isSun: false },
+      { hi: 'शुनिहर', wc: '𑢽𑣃𑣓𑣂𑣙𑣜', isSun: false }
+    ];
+
+    const CAL2027_MONTHS = [
+      { numWc: '𑣡', ho: 'मगे', wc: '𑢶𑣋𑣈', en: 'January', days: 31, start: 5, workSummary: 'धान-दलहन कटनी • माघे पर्व' },
+      { numWc: '𑣢', ho: 'बदि', wc: '𑢷𑣔𑣂', en: 'February', days: 28, start: 1, workSummary: 'खेत जोताई, महुआ • शादी' },
+      { numWc: '𑣣', ho: 'सेंदरा', wc: '𑢾𑣈𑣓𑣔𑣜𑣁', en: 'March', days: 31, start: 1, workSummary: 'धान छींटना • बाहा पर्व' },
+      { numWc: '𑣤', ho: 'हपल', wc: '𑢹𑣘𑣚', en: 'April', days: 30, start: 4, workSummary: 'धान बुनना • हेर मुट पर्व' },
+      { numWc: '𑣥', ho: 'बपल', wc: '𑢷𑣘𑣚', en: 'May', days: 31, start: 6, workSummary: 'निकौनी, आड़ • हेरो पर्व' },
+      { numWc: '𑣦', ho: 'अचड़ा', wc: '𑢡𑣏𑣛𑣁', en: 'June', days: 30, start: 2, workSummary: 'धान रोपनी, सोहनी • बताउली' },
+      { numWc: '𑣧', ho: 'अतेन', wc: '𑢡𑣕𑣈𑣓', en: 'July', days: 31, start: 4, workSummary: 'कुरथी-उड़द बुनना • जोमनामा' },
+      { numWc: '𑣨', ho: 'अदोर', wc: '𑢡𑣔𑣉𑣜', en: 'August', days: 31, start: 0, workSummary: 'गोड़ा-गोंदली कटनी • जोमनामा' },
+      { numWc: '𑣩', ho: 'कोहरा', wc: '𑢬𑣉𑣙𑣜𑣁', en: 'September', days: 30, start: 3, workSummary: 'धान कटनी, मसूर • कोलोम पर्व' },
+      { numWc: '𑣪', ho: 'जोनोम', wc: '𑢮𑣉𑣓𑣉𑣖', en: 'October', days: 31, start: 5, workSummary: 'दौनी, दलहन • कोलोम पूजा' },
+      { numWc: '𑣪𑣡', ho: 'शुकन', wc: '𑢽𑣃𑣌𑣓', en: 'November', days: 30, start: 1, workSummary: 'बोंगा पूजा • सिंङ बोंगा' },
+      { numWc: '𑣪𑣢', ho: 'सरदि', wc: '𑢾𑣜𑣔𑣂', en: 'December', days: 31, start: 3, workSummary: 'खेत जोताई • मकर, गोहाल पर्व' }
+    ];
+
+    function renderCalendar2027() {
+      const grid = document.getElementById('cal2027-months-grid');
+      if (grid) {
+        let html = '';
+        CAL2027_MONTHS.forEach(m => {
+          html += `
+            <div class="cal-month-card bg-white rounded-2xl border-2 border-[#14532d]/80 overflow-hidden shadow-sm">
+              <div onclick="speakHo('${m.ho}', this)" class="touch-card bg-[#14532d] text-white px-4 py-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base shrink-0">
+                  <span class="wc-font bg-amber-500 text-slate-950 px-2 py-0.5 rounded-lg text-sm font-bold">${m.numWc}</span>
+                  <span>${m.ho} (${m.en})</span>
+                </div>
+                <div class="flex-1 text-center px-2 text-xs sm:text-sm font-bold text-emerald-100 truncate">${m.workSummary}</div>
+                <div class="wc-font text-amber-300 text-base sm:text-lg font-bold shrink-0">${m.wc}</div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse table-fixed">
+                  <thead>
+                    <tr class="bg-amber-50 border-b border-stone-200">
+                      ${CAL2027_DAYS.map(d => `
+                        <th onclick="speakHo('${d.hi}', this)" class="touch-card py-2 px-0.5 text-center align-middle border-r last:border-r-0 border-stone-200/70 ${d.isSun ? 'text-red-700' : 'text-[#14532d]'}">
+                          <div class="wc-font text-[10px] sm:text-xs font-bold leading-tight break-words">${d.wc}</div>
+                          <div class="text-[10px] sm:text-[11px] font-extrabold leading-tight mt-0.5">${d.hi}</div>
+                        </th>
+                      `).join('')}
+                    </tr>
+                  </thead>
+                  <tbody>
+          `;
+          let day = 1;
+          for (let r = 0; r < 6; r++) {
+            if (day > m.days) break;
+            html += '<tr>';
+            for (let c = 0; c < 7; c++) {
+              if ((r === 0 && c < m.start) || day > m.days) {
+                html += '<td class="border border-stone-100 bg-stone-50/70 h-10 sm:h-11"></td>';
+              } else {
+                const wcVal = CAL2027_WC_NUMS[day];
+                const sunCls = c === 0 ? 'text-red-700 bg-red-50/30' : 'text-[#14532d]';
+                html += `<td onclick="copyText('${wcVal}', '${wcVal} कॉपी किया गया')" title="कॉपी करने के लिए छूएँ" class="touch-card border border-stone-100 text-center align-middle h-10 sm:h-11 hover:bg-amber-50 ${sunCls}"><span class="wc-font text-base sm:text-lg font-bold">${wcVal}</span></td>`;
+                day++;
+              }
+            }
+            html += '</tr>';
+          }
+          html += '</tbody></table></div></div>';
+        });
+        grid.innerHTML = html;
+      }
+
+      const ref = document.getElementById('cal2027-num-ref');
+      if (ref) {
+        let rhtml = '';
+        for (let i = 1; i <= 31; i++) {
+          const w = CAL2027_WC_NUMS[i];
+          rhtml += `
+            <button type="button" onclick="copyText('${w}', '${w} कॉपी किया गया')" class="touch-card px-2 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-amber-50 hover:border-amber-400 text-center">
+              <div class="wc-font text-lg font-bold text-[#14532d]">${w}</div>
+            </button>
+          `;
+        }
+        ref.innerHTML = rhtml;
+      }
+    }
   </script>
 </body>
 </html>
