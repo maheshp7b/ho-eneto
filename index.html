@@ -4265,8 +4265,9 @@
                 html += '<td class="border border-stone-100 bg-stone-50/70 h-10 sm:h-11"></td>';
               } else {
                 const wcVal = CAL2027_WC_NUMS[day];
+                const hoWord = getNumberData(day).std;
                 const sunCls = c === 0 ? 'text-red-700 bg-red-50/30' : 'text-[#14532d]';
-                html += `<td onclick="copyText('${wcVal}', '${wcVal} कॉपी किया गया')" title="कॉपी करने के लिए छूएँ" class="touch-card border border-stone-100 text-center align-middle h-10 sm:h-11 hover:bg-amber-50 ${sunCls}"><span class="wc-font text-base sm:text-lg font-bold">${wcVal}</span></td>`;
+                html += `<td onclick="speakHo('${hoWord}', this)" title="${hoWord} (हो उच्चारण सुनने के लिए छूएँ)" class="touch-card border border-stone-100 text-center align-middle h-10 sm:h-11 hover:bg-amber-50 ${sunCls}"><span class="wc-font text-base sm:text-lg font-bold">${wcVal}</span></td>`;
                 day++;
               }
             }
@@ -4282,8 +4283,9 @@
         let rhtml = '';
         for (let i = 1; i <= 31; i++) {
           const w = CAL2027_WC_NUMS[i];
+          const hoWord = getNumberData(i).std;
           rhtml += `
-            <button type="button" onclick="copyText('${w}', '${w} कॉपी किया गया')" class="touch-card px-2 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-amber-50 hover:border-amber-400 text-center">
+            <button type="button" onclick="speakHo('${hoWord}', this)" title="${hoWord} (हो उच्चारण सुनने के लिए छूएँ)" class="touch-card px-2 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-amber-50 hover:border-amber-400 text-center">
               <div class="wc-font text-lg font-bold text-[#14532d]">${w}</div>
             </button>
           `;
